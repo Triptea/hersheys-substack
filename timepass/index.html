@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>timepass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="world" aria-live="polite">
+    <!-- <section class="mail-table" aria-label="scattered snail mail table">
+      <div class="paper-scrap scrap-1"></div>
+      <div class="paper-scrap scrap-2"></div>
+      <div class="paper-scrap scrap-3"></div>
+      <div class="mini-envelope mini-envelope-1"><span></span></div>
+      <div class="mini-envelope mini-envelope-2"><span></span></div>
+      <div class="tiny-crossword" aria-hidden="true"></div>
+      <div class="stamp-doodle stamp-doodle-1">♡</div>
+      <div class="stamp-doodle stamp-doodle-2">✦</div>
+      <div class="stamp-doodle stamp-doodle-3">✉</div>
+    </section> -->
+
+    <section class="envelope-stage" aria-label="interactive envelope scene">
+      <div class="flower-field" aria-hidden="true"></div>
+      <div class="counter" id="counter">0 / 6 retrieved</div>
+
+      <div class="envelope-wrap" id="envelopeWrap">
+        <p class="hint" id="hint">click the seal</p>
+        <button class="envelope" id="envelopeButton" aria-label="open the envelope seal">
+          <span class="env-back"></span>
+          <span class="env-paper-glow"></span>
+          <span class="env-flap"></span>
+          <span class="env-front"></span>
+          <span class="wax-seal" aria-hidden="true">
+            <img src="./assets/cat_seal.png" alt="" class="seal-sticker" />
+          </span>
+        </button>
+      </div>
+
+      <button type="button" class="table-item postcard-item postcard-cover-item wiggle-postcard" data-item="postcard" hidden>
+        <img src="./assets/postcard-cover.png" alt="vintage postcard cover" />
+      </button>
+      <button type="button" class="table-item music-item cassette-cover-item wiggle-music" data-item="music" hidden>
+        <img src="./assets/cassette-cover.jpeg" alt="cassette tape music card" />
+      </button>
+      <button type="button" class="table-item crossword-item crossword-cover-item wiggle-crossword" data-item="crossword" hidden>
+        <img src="./assets/crossword-cover.png" alt="The more you look, the more you find crossword cover" />
+      </button>
+      <button type="button" class="table-item letter-item letter-cover-item wiggle-letter" data-item="letter" hidden>
+        <img src="./assets/letter-cover.jpeg" alt="With love always letter cover" />
+      </button>
+      <!-- <button type="button" class="table-item stamp-bundle-item" data-item="stamps" hidden>
+        <span class="stack stamp-stack-1"></span>
+        <span class="stack stamp-stack-2"></span>
+        <span class="stack stamp-stack-3"></span>
+        <span class="ribbon"></span>
+        <span class="bow">✦</span>
+      </button> -->
+      <button type="button" class="table-item stamp-bundle-item poster-cover wiggle-poster" data-item="stamps" hidden>
+        <img src="./assets/cool-cats-poster.png" alt="Cool Cats keep getting LDRs poster" />
+      </button>
+      <button type="button" class="table-item rating-item feedback-cover-item wiggle-rating" data-item="rating" hidden>
+        <img src="./assets/lovebug.png" alt="rate your rizzing experience card" />
+        <span>rate the<br/>rizz</span>
+      </button>
+    </section>
+
+    <section class="vellum-overlay" id="overlay" aria-label="landing overlay">
+      <div class="overlay-card">
+        <div class="overlay-illustration" aria-hidden="true"></div>
+        <h1>can i rizz<br/>you up?</h1>
+        <!-- <button id="tryMe" class="try-link">try me →</button> -->
+        <button id="tryMe" class="try-link" type="button" onclick="enterTimepass(event)">try me →</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="modal">
+    <button class="modal-close" id="modalClose" aria-label="close">×</button>
+    <div id="modalContent"></div>
+  </dialog>
+
+  <template id="postcardTemplate">
+    <div class="postcard-flipper" id="postcardFlip">
+      <div class="postcard-face postcard-front">
+        <img src="./assets/postcard-cover.png" alt="a wintery postcard photo" />
+        <div class="postcard-caption">wish you were here-ish</div>
+      </div>
+      <div class="postcard-face postcard-back">
+        <div class="postcard-back-grid">
+          <div class="postcard-note">
+            <p>Phil Dunphy (awesome guy btw) once said:<br/>“when life gives you lemonade, make lemons.<br/>life will be all like, whaaat?”</p>
+            <p>so when life gives you LDR,<br/>make a borderline insane digital snail-mail website.</p>
+            <p>life will be all like:<br/>“whaaaaaa”</p>
+            <p>anyway.<br/>wish you were here.<br/>or i was there.<br/>minor logistical issue. ♡</p>
+          </div>
+          <div class="postcard-address">
+            <figure class="postcard-memory">
+              <img src="./assets/postcard-memory.jpg" alt="surprise memory" />
+              <figcaption><em>"good ol' times"</em></figcaption>
+            </figure>
+
+            <div class="address-lines">
+              <span>to: you</span>
+              <span>from: me, unfortunately far away</span>
+              <span>special delivery: time pass dept.</span>
+            </div>
+          </div>
+          <!-- <div class="postcard-address">
+            <div class="post-stamp">♡<br/><small>LDR</small></div>
+            <div class="address-lines">
+              <span>to: you</span>
+              <span>from: me, unfortunately far away</span>
+              <span>special delivery: time pass dept.</span>
+            </div>
+          </div> -->
+        </div>
+      </div>
+    </div>
+    <p class="modal-help">Tripti: +inf ; Harsh: 0?</p>
+  </template>
+
+  <!-- <template id="musicTemplate">
+    <article class="music-card-full">
+      <header>
+        <p>now playing:</p>
+        <h2>songs i am pretending are normal to send you</h2>
+      </header>
+      <a href="#" class="song-row" target="_blank" rel="noreferrer">
+        <span>01.</span>
+        <strong>Drop Dead</strong>
+        <em>gorgeous.<br/>because subtlety has clearly left the building.</em>
+      </a>
+      <a href="#" class="song-row" target="_blank" rel="noreferrer">
+        <span>02.</span>
+        <strong>Dress — Taylor Swift</strong>
+        <em>for the sundress i never got to wear<br/>because you still haven’t taken me out on that date.</em>
+      </a>
+      <a href="#" class="song-row" target="_blank" rel="noreferrer">
+        <span>03.</span>
+        <strong>Disaster — Conan Gray</strong>
+        <em>if you do not show up to my house in the next 30 days.<br/>yes, this is an ultimatum.</em>
+      </a>
+      <p class="link-note">replace each <code>#</code> with the Spotify song link later</p>
+    </article>
+  </template> -->
+
+  <template id="musicTemplate">
+    <article class="music-cassette-full">
+      <div class="cassette-modal-art">
+        <img src="./assets/cassette-cover.jpeg" alt="cassette tape" />
+      </div>
+
+      <div class="cassette-track-card">
+        <header>
+          <p>side a / LDR mix because one of us clearly misses the other more</p>
+          <h2>now playing</h2>
+        </header>
+
+        <a href="https://open.spotify.com/track/6gkbtMtioHgtyGjrMel6ei" class="cassette-song-row" target="_blank" rel="noreferrer">
+          <span>01</span>
+          <div>
+            <strong>Drop Dead</strong>
+            <em>Gorgeous. (because subtlety has clearly left the building.)</em>
+          </div>
+        </a>
+
+        <a href="https://open.spotify.com/track/6oVxXO5oQ4pTpO8RSnkzvv" class="cassette-song-row" target="_blank" rel="noreferrer">
+          <span>02</span>
+          <div>
+            <strong>Dress — Taylor Swift</strong>
+            <em>for the sundress I never got to wear because you still haven’t taken me out on that date.</em>
+          </div>
+        </a>
+
+        <a href="https://open.spotify.com/track/3SWGtKHaCFEUqfm9ydUFVw" class="cassette-song-row" target="_blank" rel="noreferrer">
+          <span>03</span>
+          <div>
+            <strong>Disaster — Conan Gray</strong>
+            <em>if you do not show up to my house in the next 30 days. yes, this is an ultimatum.</em>
+          </div>
+        </a>
+
+        <p class="cassette-note">Leave it to me to give you amazing song recs hehe</p>
+      </div>
+    </article>
+  </template>
+
+  <!-- <template id="letterTemplate">
+    <article class="letter-paper-full">
+      <h2>a little something, typed badly but sincerely</h2>
+      <p>Dear you,</p>
+      <p>[write this when you get into the zone]</p>
+      <p>[this is where the typewritten letter goes — sweet, funny, too specific, and absolutely not embarrassing at all.]</p>
+      <p>[maybe mention the lore, the distance, the ducks, the coffee, the campus corners, and all the tiny things that somehow became big things.]</p>
+      <p class="signoff">gross, but cute,<br/>me</p>
+    </article>
+  </template> -->
+  <template id="letterTemplate">
+    <article class="letter-paper-full letter-vintage-full">
+      <div class="letter-cover-band"></div>
+
+      <div class="letter-inner">
+        <header class="letter-header">
+          <p class="letter-kicker">with love, always</p>
+          <h2>a little something, typed badly but sincerely</h2>
+        </header>
+
+        <div class="letter-body">
+          <p>Dear you,</p>
+          <p>[In the software world, we call this a "hot fix"? (kidding it's not about that geez)]</p>
+          <p>
+            Distance been a "bitch-ass-hoe" man! (dw we'll get back to the part where you called me that, I remember)
+            I've missed you so so much over the last week it is insane. The coffee runs feel boring, the bed's too cold in the 
+            mornings (partial credits: Seattle's alleged "summer") and going about my day without you in it feels weird. I 
+            miss your face outside the screen and most. of. all. my emotional support bicep?! It really is a travesty at this
+            point. Did I start making this website because I missed you or did I do it because I was looking for a creative outlet?
+            I guess we'd never know! but you know what I know with 100% certainity?... I win. Again. We should really have a 
+            scoreboard for this stuff man! I'm not gonna write a sappy long letter cuz I'm hungry and I want to have dinner and if 
+            I don't call you in 10 mins I have an inkling that you'd bring it up along with the fact that you called me 7 times 
+            today (big deal, relax, bare minimum Mr. 4 calls a day!)
+          </p>
+          <p>tldr; you're the cutest person I know (even though you're extra annoying these days especially for making me
+            cry two days in a row!!! and here I was still making the website!) and I miss you a lot (the only thing that rivals
+            this website is a ticket within a week but it's okay I'll compromise and settle... again... insert sad face...) Please
+            come meet me ASAP. Also dude geez whose responsibility is my fall intern? Mine. but who's the secondary here? YOU. 
+            act. like. it. (I'm a better flatmate/roommate/bedmate than Smit don't make me hate that sweet boy!) 
+          </p>
+          <p class="signoff">Love you loads cutes,<br/>me</p>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="crosswordTemplate">
+    <article class="crossword-flip-full">
+      <div class="crossword-flipper" id="crosswordFlip" aria-label="flip crossword cover">
+        <div class="crossword-face crossword-cover-face">
+          <img src="./assets/crossword-cover.png" alt="The more you look, the more you find crossword cover" />
+        </div>
+        <div class="crossword-face crossword-play-face">
+          <article class="crossword-full crossword-portrait">
+            <header>
+              <h2>the “time pass” archives</h2>
+              <p>prove you remember the lore</p>
+            </header>
+            <div class="crossword-layout">
+              <div class="crossword-grid" id="crosswordGrid" aria-label="playable crossword"></div>
+              <div class="clues">
+                <div class="clue-column">
+                  <h3>Across</h3>
+                  <ol>
+                    <li value="2">flora+fauna+turtles?+Exams?+Sem-End?</li>
+                    <li value="5">your drink of choice, unfortunately</li>
+                    <li value="6">the first thing I invited you over for(queue: Mastermind by Taylor Swift)</li>
+                    <li value="7">we have a baby together!</li>
+                  </ol>
+                </div>
+                <div class="clue-column">
+                  <h3>Down</h3>
+                  <ol>
+                    <li value="1">our end-of-semester staple</li>
+                    <li value="3">our official coffee ordering institution</li>
+                    <li value="4">small, suspiciously symbolic, and occasionally sparkly</li>
+                  </ol>
+                </div>
+                <div class="crossword-actions">
+                  <button class="paper-button" id="checkCrossword">check answers</button>
+                  <button class="ghost-button" id="clearCrossword">clear</button>
+                </div>
+                <div class="success-message" id="crosswordSuccess" hidden>
+                  <strong>congratulations, you remembered the lore.</strong><br/>
+                  This was kinda easy though be honest!.<br/><br/>
+                  <span>"the answer was always you."<br/>teheheh!</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="modal-help">There's a Song Rec here if you read hard enough!</p>
+    </article>
+  </template>
+
+  <template id="stampsTemplate">
+    <article class="poster-stamp-full">
+      <div class="poster-flipper" id="posterFlip" aria-label="flip Cool Cats poster">
+        <div class="poster-face poster-face-front">
+          <img src="./assets/cool-cats-poster.png" alt="Cool Cats keep getting LDRs poster" />
+        </div>
+        <div class="poster-face poster-face-back">
+          <img src="./assets/cool-cats-back.png" alt="cats sleeping poster" class="poster-back-art" />
+          <div class="poster-stamp-strip" id="posterStampStrip">
+            <img src="./assets/stamps/stamp-01-cherry.png" alt="doodle stamp memory 1" />
+            <img src="./assets/stamps/stamp-02-red-mirror.png" alt="doodle stamp memory 2" />
+            <img src="./assets/stamps/stamp-03-vintage.png" alt="doodle stamp memory 3" />
+            <img src="./assets/stamps/stamp-04-bus.png" alt="doodle stamp memory 4" />
+            <img src="./assets/stamps/stamp-05-hug.png" alt="doodle stamp memory 5" />
+            <img src="./assets/stamps/stamp-06-bagel.png" alt="doodle stamp memory 6" />
+            <img src="./assets/stamps/stamp-07-photobooth.png" alt="doodle stamp memory 7" />
+            <img src="./assets/stamps/stamp-08-subway-upside.png" alt="doodle stamp memory 8" />
+          </div>
+        </div>
+      </div>
+      <div class="stamp-preview" id="stampPreview" hidden></div>
+    </article>
+  </template>
+
+  <!-- <template id="ratingTemplate">
+    <article class="rating-card-full">
+      <h2>rate your rizzing experience</h2>
+      <p class="rating-sub">please select the most appropriate form of gratitude.</p>
+      <div class="rating-options">
+        <button>send her coffee</button>
+        <button>send her flowers</button>
+        <button>send her food</button>
+        <button>book a ticket to Seattle</button>
+        <button class="all-above">all of the above</button>
+      </div>
+      <div class="rating-result" id="ratingResult" hidden>
+        excellent choice.<br/>
+        your “time pass” privileges have been renewed.<br/>
+        <span>please allow 3–5 business days for emotional processing.</span>
+      </div>
+    </article>
+  </template> -->
+  <template id="ratingTemplate">
+    <article class="rating-rizz-full">
+      <div class="rating-rizz-card">
+        <h2>rate your<br/>rizzing experience</h2>
+        <p class="rating-sub">please select the most appropriate form of gratitude.</p>
+
+        <div class="rating-options">
+          <button>send her coffee</button>
+          <button>send her flowers</button>
+          <button>send her food</button>
+          <button>book a ticket to Seattle</button>
+          <button class="all-above">all of the above</button>
+        </div>
+
+        <div class="rating-result" id="ratingResult" hidden>
+          excellent choice.<br/>
+          your “time pass” privileges have been renewed.<br/>
+          <span>please allow 3–5 business days for emotional processing.</span>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="./script.js"></script>
+</body>
+</html>

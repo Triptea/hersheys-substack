@@ -245,6 +245,12 @@ body {
   color: var(--muted);
 }
 
+.muted-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Simple Coffee Section Reset */
 /* Coffee Wing Side-by-Side Layout */
 .coffee-layout-fixed {
