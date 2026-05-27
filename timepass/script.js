@@ -288,7 +288,7 @@ function setupRating() {
   const messages = {
     'send her coffee': 'acceptable.<br/><span>(but like... umm... are you fr?)</span>',
 
-    'send her flowers': 'romantic. traditional. slightly repetrtive, but approved.<br/><span>(I mean, they are nice and all...)</span>',
+    'send her flowers': 'romantic. traditional. slightly repetitive, but approved.<br/><span>(I mean, they are nice and all...)</span>',
 
     'send her food': 'strong choice. honestly, maybe the strongest after all of the above.<br/><span>(please note: chicken nuggets are your best friend.)</span>',
 
